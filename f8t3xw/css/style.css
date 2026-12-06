@@ -1,0 +1,249 @@
+@font-face{font-family:"Young Serif";font-style:normal;font-weight:400;font-display:swap;src:url("../fonts/young-serif.woff2") format("woff2")}
+@font-face{font-family:"Hanken Grotesk";font-style:normal;font-weight:400 700;font-display:swap;src:url("../fonts/hanken-grotesk.woff2") format("woff2")}
+
+:root{
+  --quell:#0e3a40;      /* tiefes Quellwasser */
+  --quell-2:#16525a;
+  --tuerkis:#2196a5;    /* Farbe aus dem Logo */
+  --tuerkis-text:#0f6272;
+  --nebel:#dcecee;
+  --papier:#f3f8f7;
+  --punkt:#c4402c;      /* rote Punkte der Bachforelle */
+  --text:#16292c;
+  --gedaempft:#4a6064;
+  --serif:"Young Serif",Georgia,"Times New Roman",serif;
+  --sans:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --rand:clamp(1.25rem,4vw,2.5rem);
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--papier);color:var(--text);font-family:var(--sans);font-size:1.0625rem;line-height:1.62;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:var(--tuerkis-text)}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.12;margin:0}
+p{margin:0 0 1em}
+ul{margin:0;padding:0;list-style:none}
+
+:focus-visible{outline:3px solid var(--quell);outline-offset:2px;box-shadow:0 0 0 2px #ffbf47}
+.held :focus-visible,.fuss :focus-visible,.kopfbild__titel :focus-visible{outline-color:#fff;box-shadow:0 0 0 2px #ffbf47}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:.75rem;top:-4rem;background:#fff;color:var(--quell);padding:.6rem 1rem;z-index:20;font-weight:600}
+.skip:focus{top:.75rem}
+
+.wrap{width:min(72rem,100% - 2*var(--rand));margin-inline:auto}
+
+/* Kopf */
+.kopf{background:var(--papier)}
+.kopf__zeile{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.5rem;padding-block:.75rem}
+.kopf__marke{display:flex;align-items:center;gap:.9rem;text-decoration:none;color:var(--quell);margin-right:auto}
+.kopf__marke img{width:auto;height:5rem}
+.kopf__name{display:block;font-family:var(--serif);font-size:1.3rem;line-height:1.15}
+.kopf__ort{display:block;font-size:.9rem;color:var(--gedaempft);margin-top:.15rem}
+.kopf__nav ul{display:flex;flex-wrap:wrap;gap:0 1.5rem}
+.kopf__nav a{display:inline-flex;align-items:center;min-height:44px;color:var(--quell);font-weight:600;text-decoration:none;border-bottom:3px solid transparent;border-top:3px solid transparent}
+.kopf__nav a:hover{border-bottom-color:var(--tuerkis)}
+.kopf__nav a[aria-current="page"]{border-bottom-color:var(--tuerkis)}
+.kopf__tel{display:inline-flex;align-items:center;min-height:44px;min-width:44px;margin:0;padding:.5rem 1.1rem}
+@media (max-width:700px){
+  .kopf__marke{margin-right:0;flex:1 1 0;min-width:0}
+  .kopf__marke img{height:4.2rem}
+  .kopf__name{font-size:1.1rem}
+  .kopf__ort{font-size:.8rem}
+  .kopf__nav{flex-basis:100%;order:3}
+  .kopf__nav ul{gap:0 1.25rem}
+}
+
+/* Knoepfe */
+.knopfreihe{display:flex;flex-wrap:wrap;gap:.75rem;margin:1.5rem 0 0}
+.knopf{display:inline-block;padding:.75rem 1.35rem;border:2px solid transparent;border-radius:4px;font-weight:600;text-decoration:none;line-height:1.2}
+.knopf--hell{background:#fff;color:var(--quell)}
+.knopf--hell:hover{background:var(--nebel)}
+.knopf--rahmen{border-color:rgba(255,255,255,.7);color:#fff}
+.knopf--rahmen:hover{background:rgba(255,255,255,.12)}
+.knopf--dunkel{background:var(--quell);color:#fff}
+.knopf--dunkel:hover{background:var(--quell-2)}
+
+/* Startseite: Blickfang */
+.held{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);background:var(--quell);color:#fff;min-height:min(84vh,46rem)}
+.held__text{align-self:center;padding:clamp(2.5rem,6vw,5rem) clamp(1.25rem,3vw,3rem) clamp(2.5rem,6vw,5rem) max(var(--rand),calc((100vw - 72rem)/2));position:relative;z-index:1}
+.held h1{font-size:clamp(2.3rem,4.6vw,4.2rem);letter-spacing:-.01em;margin-bottom:1.25rem;text-wrap:balance}
+.held__lead{font-size:1.15rem;line-height:1.6;color:#d3e6e8;max-width:30em}
+.held__bild{position:relative;min-height:22rem}
+.held__bild img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 42%}
+@media (max-width:820px){
+  .held{grid-template-columns:1fr;min-height:0}
+  .held__bild{order:-1;min-height:0;aspect-ratio:4/3.1}
+  .held__bild img{object-position:60% 40%}
+  .held__text{padding:1.75rem var(--rand) 3rem}
+}
+
+/* Wasserlinie an der Unterkante: statisch (ohne JS, reduzierte Bewegung), mit JS als Canvas bewegt */
+.held{position:relative}
+.held::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:clamp(22px,3vw,34px);z-index:2;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'%3E%3Cpath fill='%23dcecee' d='M0 60V30c120 22 240 26 360 6s240-34 360-28 240 32 360 38 240-12 360-22v36z'/%3E%3C/svg%3E") center bottom/100% 100% no-repeat}
+.held__welle{display:none}
+.held--welle::after{display:none}
+.held--welle .held__welle{display:block;position:absolute;left:0;right:0;bottom:-1px;width:100%;height:clamp(30px,4vw,46px);z-index:2;pointer-events:none}
+.held__wasser{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+/* Bis das Skript übernimmt, liegt das Wasser schon über dem Foto; Notbremse nach 3 s */
+.bewegt .held__bild::after{content:"";position:absolute;inset:0;background:var(--quell);animation:abdeckung-weg .4s 3s forwards}
+.bewegt .held--laeuft .held__bild::after{display:none}
+@keyframes abdeckung-weg{to{opacity:0}}
+@media (max-width:820px){.held__text{padding-bottom:3.75rem}}
+
+/* Mikro-Interaktionen */
+@media (prefers-reduced-motion:no-preference){
+  .kopf__nav a{position:relative;border-bottom-color:transparent!important}
+  .kopf__nav a::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:3px;background:var(--tuerkis);transform:scaleX(0);transform-origin:left;transition:transform .28s cubic-bezier(.3,.7,.2,1)}
+  .kopf__nav a:hover::after,.kopf__nav a[aria-current="page"]::after{transform:scaleX(1)}
+  .knopf{transition:background-color .2s,transform .12s}
+  .knopf:active{transform:translateY(1px)}
+  .weg__bild{overflow:hidden}
+  .weg__bild img{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+  .weg:hover .weg__bild img{transform:scale(1.035)}
+}
+
+.gross{font-size:clamp(1.2rem,1.06rem + .6vw,1.5rem);line-height:1.55;max-width:34em;text-wrap:pretty}
+
+/* Startseite: Oeffnungszeiten */
+.oeffnung{background:var(--nebel);border-bottom:4px solid var(--tuerkis)}
+.oeffnung__innen{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,5fr) auto;gap:1rem 2.5rem;align-items:center;padding-block:1.75rem}
+.oeffnung h2{font-size:clamp(1.4rem,1.1rem + 1vw,1.8rem)}
+.oeffnung .zeiten div{border-bottom-color:rgba(14,58,64,.35)}
+.oeffnung .zeiten div:last-child{border-bottom:0}
+.oeffnung .zeiten dt::before{box-shadow:0 0 0 .22rem #fff}
+.oeffnung p{margin:.25rem 0 0}
+.oeffnung .knopfreihe{margin:0}
+@media (max-width:820px){.oeffnung__innen{grid-template-columns:minmax(0,1fr)}}
+
+/* Startseite: Anlage */
+.anlage{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:2rem 2.5rem;align-items:center;padding-block:clamp(3rem,7vw,6rem) clamp(2rem,4vw,3rem)}
+.anlage__bild{grid-column:1/8;margin:0}
+.anlage__bild img{width:100%;aspect-ratio:8/5;object-fit:cover;border-radius:2px}
+.anlage__text{grid-column:8/13}
+.anlage__text .gross{margin:0}
+@media (max-width:820px){.anlage__bild,.anlage__text{grid-column:1/-1}}
+
+/* Startseite: zwei Wege */
+.wege{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3rem 2.5rem;padding-block:clamp(2rem,4vw,3rem) 1rem}
+.weg{position:relative}
+.weg--besatz{grid-column:1/8}
+.weg--verkauf{grid-column:8/13;margin-top:clamp(0rem,6vw,5rem)}
+.weg__bild{display:block;margin:0}
+.weg__bild img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.weg--verkauf .weg__bild img{aspect-ratio:4/3}
+.weg__text{padding-top:1.25rem}
+.weg h2{font-size:clamp(1.55rem,1.2rem + 1.2vw,2.1rem);margin-bottom:.6rem;text-wrap:balance}
+.weg h2{color:var(--quell)}
+.weg .textlink::after{content:"";position:absolute;inset:0}
+.weg:hover .textlink{text-decoration-thickness:4px}
+.weg:has(.textlink:focus-visible){outline:3px solid var(--quell);outline-offset:6px}
+.weg .textlink:focus-visible{outline:0;box-shadow:none}
+.weg p{max-width:32em}
+.textlink{display:inline-block;padding-block:.5rem;font-weight:700;text-decoration-thickness:2px;text-underline-offset:.22em}
+@media (max-width:820px){.weg--besatz,.weg--verkauf{grid-column:1/-1;margin-top:0}}
+
+/* Unterseiten: Kopfbild */
+.kopfbild{position:relative}
+.kopfbild__titel{background:var(--quell);color:#fff;position:relative;z-index:1;padding-block:clamp(2rem,5vw,4rem) clamp(1.75rem,3.5vw,3rem)}
+.kopfbild__titel::after{content:"";position:absolute;left:0;right:0;top:100%;height:38px;margin-top:-1px;transform:scaleY(-1);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'%3E%3Cpath fill='%230e3a40' d='M0 60V30c120 22 240 26 360 6s240-34 360-28 240 32 360 38 240-12 360-22v36z'/%3E%3C/svg%3E") center bottom/100% 100% no-repeat}
+.kopfbild h1{font-size:clamp(2.1rem,4.4vw,3.8rem);max-width:17em;letter-spacing:-.01em;text-wrap:balance}
+.kopfbild>img{width:100%;height:clamp(14rem,34vw,26rem);object-fit:cover}
+.zwischen{padding-top:clamp(2.5rem,5vw,4rem)}
+.zwischen+.arten,.zwischen+.fotoreihe{padding-top:1.25rem}
+h2.klein{font-size:clamp(1.4rem,1.2rem + .8vw,1.8rem);margin-bottom:.75rem;color:var(--quell)}
+.spalte{padding-block:clamp(2.5rem,5vw,4rem) 1rem}
+.spalte .gross{margin:0}
+
+/* Besatzforellen */
+.arten{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1.25rem;padding-block:2rem}
+.arten figure{margin:0}
+.arten img{width:100%;height:clamp(13rem,30vw,22rem);object-fit:cover}
+.fotoreihe figcaption{padding-top:.5rem;font-size:.95rem;color:var(--gedaempft)}
+.arten__a{grid-column:span 4}
+.arten__b{grid-column:span 2}
+.arten__c{grid-column:1/-1}
+.arten__c img{height:clamp(13rem,34vw,26rem);object-position:50% 55%}
+.arten figcaption{padding-top:.5rem;font-size:.95rem;color:var(--gedaempft)}
+@media (max-width:700px){.arten__a,.arten__b{grid-column:1/-1}}
+
+.wasser{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:2rem 2.5rem;align-items:center;padding-block:clamp(2rem,5vw,4rem) 1rem}
+.wasser__bild{grid-column:6/13;grid-row:1;margin:0}
+.wasser__bild img{width:100%;aspect-ratio:8/5;object-fit:cover}
+.wasser__bild figcaption{padding-top:.5rem;font-size:.95rem;color:var(--gedaempft)}
+.wasser__text{grid-column:1/6;grid-row:1}
+.wasser .gross{margin:0}
+@media (max-width:820px){.wasser__bild,.wasser__text{grid-column:1/-1;grid-row:auto}}
+
+/* Verkauf */
+.markt{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:2.5rem;align-items:start;padding-block:clamp(2rem,5vw,4rem) 1rem}
+.markt__text{grid-column:1/8}
+.markt__text .gross{margin-bottom:2rem}
+.markt__text h2.klein{margin-bottom:.75rem}
+.markt__bild{grid-column:8/13;margin:0}
+.markt__bild img{width:100%;aspect-ratio:14/15;object-fit:cover}
+.zettel{background:var(--nebel);border-top:4px solid var(--tuerkis);padding:1.25rem 1.5rem 1.5rem;max-width:30rem}
+.zettel a:not(.knopf){color:var(--quell)}
+.zettel h2{font-size:1.35rem;margin-bottom:.75rem}
+.zettel p{margin:.75rem 0 0}
+.zettel .knopfreihe{margin-top:1rem}
+@media (max-width:820px){.markt__text,.markt__bild{grid-column:1/-1}}
+
+/* Veranstaltungen */
+.fotoreihe{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:1.5rem;padding-block:2rem}
+.fotoreihe figure{margin:0}
+.fotoreihe img{width:100%;height:clamp(13rem,30vw,22rem);object-fit:cover}
+.fotoreihe figure:first-child{grid-column:1/8}
+.fotoreihe figure:last-child{grid-column:8/13;margin-top:clamp(0rem,4vw,3rem)}
+@media (max-width:700px){.fotoreihe figure:first-child,.fotoreihe figure:last-child{grid-column:1/-1;margin-top:0}}
+.flueste{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:2rem 2.5rem;align-items:center;padding-block:1rem}
+.flueste__bild{grid-column:1/6;margin:0}
+.flueste__bild img{width:100%;aspect-ratio:1/1;object-fit:cover;object-position:40% 50%}
+.flueste__bild figcaption{padding-top:.5rem;font-size:.95rem;color:var(--gedaempft)}
+.flueste__text{grid-column:6/13}
+.flueste .gross{margin:0}
+@media (max-width:820px){.flueste__bild,.flueste__text{grid-column:1/-1}.flueste__bild img{aspect-ratio:16/10}}
+
+/* Impressum, Datenschutz */
+.recht{max-width:46rem;margin-inline:auto;width:min(46rem,100% - 2*var(--rand));padding-block:clamp(2rem,5vw,4rem) 1rem}
+.recht h1{margin-bottom:1.5rem}
+.recht h2{font-size:clamp(1.4rem,1.2rem + .8vw,1.8rem);margin:2.25rem 0 .75rem}
+.recht h3{font-size:1.2rem;margin:1.75rem 0 .5rem}
+.recht p,.recht li,.recht h1,.recht h2,.recht h3{overflow-wrap:anywhere}
+.recht h1{font-size:clamp(1.7rem,6.5vw,3rem)}
+.recht ul{list-style:disc;padding-left:1.25rem;margin-bottom:1em}
+
+/* Fuss */
+.fuss{position:relative;margin-top:clamp(4rem,8vw,6rem);background:var(--quell);color:#d3e6e8;padding-top:2.5rem}
+.fuss::before{content:"";position:absolute;left:0;right:0;top:-59px;height:60px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'%3E%3Cpath fill='%230e3a40' d='M0 60V30c120 22 240 26 360 6s240-34 360-28 240 32 360 38 240-12 360-22v36z'/%3E%3C/svg%3E") center bottom/100% 100% no-repeat}
+.fuss a{color:#fff;text-underline-offset:.2em}
+.fuss .knopf{text-decoration:none}
+.fuss .knopf--hell{color:var(--quell)}
+.fuss__raster{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:2.5rem 4rem;padding-block:1rem 2.5rem}
+.fuss__logo{width:3.4rem;height:auto;margin-bottom:1rem}
+.fuss address{font-style:normal;font-size:1.15rem;line-height:1.5;margin-bottom:1.25rem;color:#fff}
+.fuss h2{font-size:1.5rem;color:#fff;margin-bottom:1rem}
+.kontaktliste div{display:grid;grid-template-columns:5rem 1fr;gap:.5rem}
+.kontaktliste dt{color:#9fcdd3}
+.kontaktliste dd{margin:0;overflow-wrap:anywhere}
+.zeiten div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 1rem;padding:.55rem 0;border-bottom:1px dotted rgba(255,255,255,.35)}
+.zeiten dt{position:relative;padding-left:1.4rem}
+.zeiten dt::before{content:"";position:absolute;left:0;top:.5em;width:.8rem;height:.8rem;border-radius:50%;background:var(--punkt);box-shadow:0 0 0 .22rem rgba(255,255,255,.85)}
+.zeiten dd{margin:0;font-weight:600}
+.zettel .zeiten div{border-bottom-color:rgba(14,58,64,.35)}
+.zettel .zeiten dt::before{box-shadow:0 0 0 .22rem #fff}
+.fuss__zeiten p{margin-top:1rem}
+.fuss__unten{padding-block:.5rem 1rem;border-top:1px solid rgba(255,255,255,.18)}
+.fuss__unten ul{display:flex;flex-wrap:wrap;gap:0 1.75rem}
+.fuss__unten a{display:inline-block;padding:.7rem 0}
+@media (max-width:820px){.fuss__raster{grid-template-columns:1fr}}
+@media (max-width:480px){.zeiten div{flex-direction:column}.zeiten dd{padding-left:1.4rem}}
+
+/* schmale Bildschirme: 12er-Raster auf eine Spalte */
+@media (max-width:820px){
+  .anlage,.wege,.wasser,.markt,.flueste{grid-template-columns:minmax(0,1fr);column-gap:0}
+}
+@media (max-width:700px){
+  .arten,.fotoreihe{grid-template-columns:minmax(0,1fr);column-gap:0}
+}
