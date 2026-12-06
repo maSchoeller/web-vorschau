@@ -1,0 +1,196 @@
+@font-face{font-family:"Hanken Grotesk";font-style:normal;font-weight:100 900;font-display:swap;src:url("../fonts/hanken-grotesk-latin.woff2") format("woff2")}
+@font-face{font-family:"Young Serif";font-style:normal;font-weight:400;font-display:swap;src:url("../fonts/young-serif-latin.woff2") format("woff2")}
+
+:root{
+  --tinte:#1c3f70;
+  --blau:#2f6fb4;
+  --graphit:#2b2e33;
+  --grau:#5d6066;
+  --papier:#f3f5f8;
+  --blatt:#ffffff;
+  --marker:#f6dc4b;
+  --linie:rgba(47,111,180,.17);
+  --rand:#cfd6e0;
+  --k:24px;
+  --serif:"Young Serif",Georgia,"Times New Roman",serif;
+  --sans:"Hanken Grotesk",system-ui,"Segoe UI",Arial,sans-serif;
+  --breite:72rem;
+}
+@media (min-width:48em){:root{--k:28px}}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:1rem}
+body{margin:0;background:var(--papier);color:var(--graphit);font:400 1.0625rem/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--tinte);text-underline-offset:.18em;text-decoration-thickness:.08em}
+a:hover{color:var(--blau)}
+:focus-visible{outline:3px solid var(--tinte);outline-offset:3px;border-radius:2px}
+.dunkel :focus-visible{outline-color:var(--marker)}
+.skip{position:absolute;left:.75rem;top:-4rem;background:var(--tinte);color:#fff;padding:.6rem 1rem;z-index:10;border-radius:3px}
+.skip:focus{top:.75rem}
+.wrap{width:min(100% - 2.5rem,var(--breite));margin-inline:auto}
+
+h1,h2,h3{font-family:var(--serif);font-weight:400;color:var(--tinte);margin:0;text-wrap:balance}
+h1{font-size:clamp(2.1rem,6.2vw + .4rem,4.1rem);line-height:1.08;letter-spacing:-.012em}
+h2{font-size:clamp(1.55rem,2.6vw + .8rem,2.25rem);line-height:1.15}
+h3{font-size:1.3rem;line-height:1.25}
+p{margin:0 0 1em;max-width:62ch}
+
+/* Kopf */
+.kopf{background:var(--blatt);border-bottom:1px solid var(--rand)}
+.kopf .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 2rem;padding-block:.9rem}
+.marke{display:block;line-height:0}
+.marke img{width:clamp(190px,24vw,252px)}
+.nav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.1rem .25rem}
+.nav a{display:block;padding:.55rem .8rem;text-decoration:none;color:var(--graphit);font-weight:600;border-radius:3px;position:relative}
+.nav a:hover{color:var(--tinte);background:var(--papier)}
+.nav a[aria-current="page"]{color:var(--tinte);background:linear-gradient(transparent 58%,var(--marker) 58%,var(--marker) 92%,transparent 92%);box-shadow:inset 0 -3px 0 var(--tinte)}
+.kopf-tel{display:none}
+@media (max-width:40em){
+.kopf .wrap{flex-wrap:wrap}
+.kopf-tel{display:flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;background:var(--tinte);color:#fff}
+.kopf-tel:hover{background:#15305a;color:#fff}
+.nav{width:100%}
+.nav ul{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:0}
+.nav a{padding:.8rem .2rem;text-align:center;font-size:.92rem;white-space:nowrap;min-height:48px;display:flex;align-items:center;justify-content:center}
+}
+
+/* Karoblatt (Blickfang und Seitenköpfe) */
+.blatt{background-color:var(--blatt);
+  background-image:linear-gradient(var(--linie) 1px,transparent 1px),linear-gradient(90deg,var(--linie) 1px,transparent 1px);
+  background-size:var(--k) var(--k);background-position:-1px -1px;border-bottom:1px solid var(--rand)}
+.seitenkopf{padding-block:calc(var(--k)*2) calc(var(--k)*1.5)}
+.seitenkopf h1{font-size:clamp(2rem,5vw + .5rem,3.4rem)}
+.seitenkopf p{margin:calc(var(--k)*.5) 0 0;font-size:1.15rem;color:var(--grau)}
+
+/* Blickfang Startseite */
+.blickfang{padding-block:calc(var(--k)*2) calc(var(--k)*2.5)}
+.blickfang .wrap{display:grid;gap:calc(var(--k)*2);align-items:end}
+@media (min-width:60em){.blickfang .wrap{grid-template-columns:minmax(0,7fr) minmax(0,4.2fr);gap:calc(var(--k)*3)}}
+.blickfang h1{line-height:1.15;font-size:clamp(2rem,5.2vw + .3rem,3.5rem);max-width:13em}
+.blickfang h1 .ort{display:block;color:var(--blau)}
+.blickfang .lede{margin-top:calc(var(--k)*1);font-size:1.2rem;line-height:var(--k);max-width:30em}
+.aktionen{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:calc(var(--k)*1.5)}
+.btn{display:inline-block;padding:.75rem 1.2rem;background:var(--tinte);color:#fff;text-decoration:none;font-weight:700;border-radius:3px;border:2px solid var(--tinte);line-height:1.25}
+.btn{transition:background-color .15s,color .15s,transform .1s}
+.btn:hover{background:#15305a;color:#fff}
+.btn:active{transform:translateY(1px)}
+.btn.zweit{background:var(--blatt);color:var(--tinte)}
+.btn.zweit:hover{background:var(--papier);color:var(--tinte)}
+.dunkel .btn{background:var(--marker);border-color:var(--marker);color:var(--graphit)}
+.dunkel .btn:hover{background:#fff;border-color:#fff;color:var(--graphit)}
+.dunkel .btn.zweit{background:transparent;color:#fff;border-color:#fff}
+.dunkel .btn.zweit:hover{background:rgba(255,255,255,.12);color:#fff}
+
+.zettel{position:relative;background:var(--blatt);border:1px solid var(--rand);padding:1.6rem;box-shadow:0 1px 0 var(--rand),0 10px 22px -14px rgba(28,63,112,.35);transform:rotate(-.5deg);transform-origin:50% 0}
+.zettel h2{font-size:1.5rem;margin-bottom:.9rem}
+.zettel dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:.35rem 1.2rem;font-variant-numeric:tabular-nums}
+.zettel dt{font-weight:700}
+.zettel dd{margin:0}
+.zettel .marker{background:linear-gradient(transparent 52%,var(--marker) 52%,var(--marker) 94%,transparent 94%);padding-inline:.15em;margin-inline:-.15em}
+.klammer{position:absolute;top:-30px;right:2.2rem;width:34px;height:96px;overflow:visible}
+.klammer path{fill:none;stroke:var(--blau);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.zettel .aktionen{margin-top:1.3rem}
+.klammer{transform-origin:50% 90%}
+@media (max-width:30em){.zettel h2{padding-right:2.6rem}}
+.klammer .klammer-schatten{stroke:rgba(28,63,112,.16);transform:translate(1.5px,2.5px)}
+.zettel .zeit{position:relative;z-index:0;white-space:nowrap}
+.zettel .zeit.an::before{content:"";position:absolute;z-index:-1;left:-.18em;right:-.18em;top:36%;bottom:2%;background:var(--marker);border-radius:2px 5px 3px 6px;transform:rotate(-.8deg);transform-origin:0 50%}
+.stift{position:absolute;left:-8px;top:-60px;z-index:2;pointer-events:none;overflow:visible;transform-origin:8px 60px;opacity:0}
+.stift .stift-koerper,.stift .stift-spitze{fill:var(--marker);stroke:var(--tinte);stroke-width:1.6;stroke-linejoin:round}
+.stift .stift-ring{fill:var(--tinte)}
+.stift .stift-linie{stroke:var(--tinte);stroke-width:1.2}
+
+/* Blickfang-Bewegung: nur, solange das Skript es steuert (.bf-wartet/.bf-los); sonst gilt der fertige Zustand oben */
+.bf-wartet .klammer-draht{stroke-dasharray:1;stroke-dashoffset:1}
+.bf-wartet .klammer{transform:translateY(-26px) rotate(-12deg)}
+.bf-wartet .klammer-schatten{opacity:0}
+.bf-wartet .zettel .zeit.an::before{transform:rotate(-.8deg) scaleX(0)}
+.bf-los .klammer-draht{stroke-dasharray:1;animation:bf-biegen 1s cubic-bezier(.5,.1,.3,1) both}
+.bf-los .klammer{animation:bf-anklemmen .62s 1.02s cubic-bezier(.3,1.5,.5,1) both}
+.bf-los .klammer-schatten{animation:bf-schatten .3s 1.3s ease-out both}
+.bf-los .zettel{animation:bf-ruck .7s 1.3s cubic-bezier(.3,.6,.4,1) both}
+.bf-los .zettel .zeit.an::before{animation:bf-anstreichen var(--dauer,.56s) var(--verz,1.75s) cubic-bezier(.45,0,.25,1) both}
+.bf-pause .klammer,.bf-pause .klammer-draht,.bf-pause .klammer-schatten,.bf-pause .zettel,.bf-pause .zettel .zeit.an::before,.bf-pause .stift{animation-play-state:paused}
+@keyframes bf-biegen{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes bf-anklemmen{from{transform:translateY(-26px) rotate(-12deg)}to{transform:none}}
+@keyframes bf-schatten{from{opacity:0}to{opacity:1}}
+@keyframes bf-ruck{0%{transform:rotate(-.5deg)}30%{transform:rotate(-1.6deg) translateY(2px)}65%{transform:rotate(-.2deg)}100%{transform:rotate(-.5deg)}}
+@keyframes bf-anstreichen{from{transform:rotate(-.8deg) scaleX(0)}to{transform:rotate(-.8deg) scaleX(1)}}
+
+/* Abschnitte */
+.abschnitt{padding-block:calc(var(--k)*2.5)}
+.abschnitt+.abschnitt{padding-top:0}
+.zwei{display:grid;gap:calc(var(--k)*1) calc(var(--k)*2)}
+@media (min-width:56em){.zwei{grid-template-columns:minmax(0,4fr) minmax(0,7fr)}}
+.zwei>h2{max-width:14em}
+
+.register{list-style:none;margin:0;padding:0;border-top:2px solid var(--tinte)}
+.register li{position:relative;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.2rem 1.5rem;padding:.8rem 0;min-height:48px;border-bottom:1px solid var(--rand)}
+.register .wort{font-family:var(--serif);font-size:clamp(1.7rem,3.4vw + .6rem,2.7rem);line-height:1.15;color:var(--tinte);text-decoration:none}
+.register .leise{color:var(--grau)}
+.register a.wort::after{content:"";position:absolute;inset:0}
+.register .los{font-weight:600;color:var(--tinte);text-decoration:underline;text-underline-offset:.18em}
+.register li:has(a):hover{background:var(--blatt)}
+.register li:has(a):hover .wort{color:var(--blau)}
+.register .los{background:linear-gradient(transparent 55%,var(--marker) 55%,var(--marker) 92%,transparent 92%) no-repeat 0 0/0 100%;transition:background-size .28s cubic-bezier(.45,0,.25,1)}
+.register li:has(a):hover .los,.register li:has(a.wort:focus-visible) .los{background-size:100% 100%}
+.register a.wort:focus-visible{outline:none}
+.register li:has(a.wort:focus-visible){outline:3px solid var(--tinte);outline-offset:2px}
+
+.haken{list-style:none;margin:0;padding:0;display:grid;gap:0 2.5rem}
+@media (min-width:44em){.haken{grid-template-columns:1fr 1fr}}
+.haken li{position:relative;padding:.6rem 0 .6rem 2rem;border-bottom:1px solid var(--rand)}
+.haken li::before{content:"";position:absolute;left:.25rem;top:1rem;width:.5rem;height:.9rem;border:solid var(--blau);border-width:0 3px 3px 0;transform:rotate(40deg) scale(.9)}
+
+.dunkel{background:var(--tinte);color:#eaf0f8}
+.dunkel h2,.dunkel h3{color:#fff}
+.dunkel a{color:#fff}
+.dunkel p{color:#d6e0ee}
+.wege{display:grid;gap:calc(var(--k)*1.5) calc(var(--k)*2)}
+@media (min-width:52em){.wege{grid-template-columns:1fr 1fr}}
+.weg{border-top:2px solid var(--marker);padding-top:1rem}
+.weg h3{margin-bottom:.5rem}
+.weg a.pfeil{font-weight:700}
+.schluss{padding-block:calc(var(--k)*2.5)}
+.schluss h2{font-size:clamp(1.7rem,3.4vw + .8rem,2.9rem);line-height:1.15;max-width:19em}
+
+/* Fließtext-Seiten */
+.inhalt{padding-block:calc(var(--k)*2) calc(var(--k)*3)}
+.spalte{max-width:46rem}
+.spalte h2{font-size:1.55rem;margin:calc(var(--k)*1.6) 0 .6rem}
+.spalte h3{font-size:1.2rem;margin:calc(var(--k)*1.1) 0 .4rem}
+.spalte p,.spalte li{max-width:none}
+.spalte ul{padding-left:1.2rem}
+.spalte li{margin-bottom:.35rem}
+.fakten{list-style:none;padding:0!important;margin:0 0 1.5rem;border-top:2px solid var(--tinte)}
+.fakten li{margin:0;padding:.65rem 0;border-bottom:1px solid var(--rand)}
+.fakten strong{color:var(--tinte)}
+.ausgabe{margin:calc(var(--k)*1.5) 0;padding:1.2rem 1.4rem;background:var(--blatt);border-left:6px solid var(--marker);border-top:1px solid var(--rand);border-right:1px solid var(--rand);border-bottom:1px solid var(--rand)}
+.ausgabe h2{margin:0 0 .5rem!important}
+.ausgabe p:last-child{margin-bottom:0}
+.hinweis{color:var(--grau);font-size:.98rem}
+.adresse{font-style:normal}
+.kontaktblock{display:grid;gap:calc(var(--k)*1.5) calc(var(--k)*2)}
+@media (min-width:52em){.kontaktblock{grid-template-columns:1fr 1fr}}
+.kontaktblock h2{margin:0 0 .6rem}
+.kontaktblock dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:.3rem 1.2rem}
+.kontaktblock dt{font-weight:700}
+.kontaktblock dd{margin:0}
+.recht .spalte h2{font-size:1.35rem}
+.recht .spalte .rechte li{margin-bottom:.5rem}
+
+/* Fuß */
+.fuss{background:var(--blatt);border-top:1px solid var(--rand);padding-block:calc(var(--k)*2);font-size:.98rem}
+.fuss .wrap{display:grid;gap:calc(var(--k)*1.2) calc(var(--k)*2)}
+@media (min-width:52em){.fuss .wrap{grid-template-columns:1.2fr 1.4fr 1fr}}
+.fuss h2{font-family:var(--sans);font-weight:700;font-size:1rem;color:var(--graphit);margin-bottom:.4rem}
+.fuss p{margin:0}
+.fuss ul{list-style:none;padding:0;margin:0}
+.fuss li a{display:inline-block;padding:.2rem 0}
+.fuss table{border-collapse:collapse}
+.fuss th{text-align:left;font-weight:600;padding:0 1.2rem 0 0;vertical-align:top}
+.fuss td{padding:0}
+
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+@media print{.nav,.skip{display:none}.zettel{transform:none}}
